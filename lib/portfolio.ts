@@ -5,18 +5,9 @@ export const portfolio = {
   location: "Hyderabad, India",
   email: "udbhavchabbra.uc@gmail.com",
   phone: "+91 9949030000",
-  headline: {
-    lead: "Building intelligent software for",
-    highlight: "real-world problems.",
-  },
+  headline: "I build AI products, end to end.",
   intro:
-    "Final-year Computer Science & Data Science student at MGIT. Exploring the intersection of applied AI, full-stack engineering, and thoughtful products.",
-  about:
-    "I like building software around the way people actually work. That means connecting orders and ingredients in BakeFlow AI, routing complaints with machine learning, and making personal finances easier to track. I’m drawn to applied AI and full-stack development because they let me take an idea from a useful model or backend service to a product someone can use.",
-  aboutLead:
-    "I’m interested in what happens when an idea becomes a useful product.",
-  currentFocus: "Applied AI · Full-stack development · Product engineering",
-  heroTagline: "AI-minded. Product-focused.",
+    "Applied AI and full-stack developer in Hyderabad. I work across the model, the backend and the interface, and I'm finishing a degree in Computer Science and Data Science.",
   resume: "/Udbhav_Chabbra_Resume.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/udbhav-chabbra-b3bb812b8",
@@ -27,7 +18,7 @@ export const portfolio = {
     {
       organization: "HCLTech",
       role: "Project Intern",
-      duration: "Oct 2025 — Jan 2026",
+      duration: "Oct 2025 to Jan 2026",
       location: "Virtual",
       description: "AI-powered physical & mental health monitoring",
       contributions: [
@@ -41,8 +32,8 @@ export const portfolio = {
   education: [
     {
       institution: "Mahatma Gandhi Institute of Technology (MGIT)",
-      degree: "B.Tech · Computer Science and Data Science",
-      period: "2023 — 2027",
+      degree: "B.Tech, Computer Science and Data Science",
+      period: "2023 to 2027",
       result: "8.77 CGPA",
     },
   ],
@@ -126,13 +117,76 @@ export type Project = {
   screenshots: ProjectScreenshot[];
   github: string | null;
   demo: string | null;
-  visual: string;
 };
 export const projects: Project[] = [
+  // Source: adstudio-ai/README.md. Status and limits below mirror that README.
+  {
+    slug: "adstudio-ai",
+    name: "AdStudio AI",
+    category: "Advert production",
+    status: "In development",
+    summary:
+      "A production console where AI agents plan and assemble adverts, and nothing moves forward without a person's approval.",
+    problem:
+      "Generative tools can make an advert quickly, but they also invent claims, distort logos and spend money without asking.",
+    solution:
+      "Building a production system where specialised AI agents plan and assemble the advert, and work stops at human checkpoints. It currently runs offline with mock generation. Paid cloud generation is switched off.",
+    features: [
+      "Workflow of specialised AI agents, from brief to edit",
+      "Human approval checkpoints that cannot be disabled",
+      "Exact logo placement in post-production, never drawn by AI",
+      "Budget limits with an automatic freeze on unexpected charges",
+      "Compliance checks that block final delivery when they fail",
+    ],
+    stack: ["Python", "SQLite", "FFmpeg", "LangGraph", "React"],
+    architecture: [
+      "Logo, photos and brief",
+      "AI agents plan the storyboard",
+      "A person approves it",
+      "Generation adapters and local post-production",
+    ],
+    github: null,
+    demo: null,
+    decisions: [
+      {
+        title: "Approval is tied to the exact storyboard",
+        detail:
+          "An approval is bound to the storyboard's content, assets and budget policy. Change any of them and it needs approving again.",
+      },
+      {
+        title: "Logos are composited, not generated",
+        detail:
+          "Image models distort logos, so the real file is overlaid in post-production.",
+      },
+      {
+        title: "Spending is off by default",
+        detail:
+          "Paid generation is disabled by default, and dry runs can never become publishable.",
+      },
+    ],
+    challenges: [],
+    lessons: [],
+    screenshots: [
+      {
+        src: "/images/adstudio/governance.png",
+        alt: "AdStudio governance screen showing a campaign budget ledger and the registered AI model routes",
+        caption: "Governance: budget limits and the AI models each campaign may use. Sample data.",
+        width: 2880,
+        height: 1636,
+      },
+      {
+        src: "/images/adstudio/approvals.png",
+        alt: "AdStudio approvals inbox with one request waiting for review",
+        caption: "Approvals: every request is tied to exact content and a spending cap. Sample data.",
+        width: 2880,
+        height: 1636,
+      },
+    ],
+  },
   {
     slug: "bakeflow-ai",
     name: "BakeFlow AI",
-    category: "Full-stack · AI integration",
+    category: "Bakery operations",
     status: "In development",
     summary:
       "Connecting bakery orders, recipes, and inventory in one practical operations platform.",
@@ -156,7 +210,6 @@ export const projects: Project[] = [
     ],
     github: null,
     demo: null,
-    visual: "bakery",
     decisions: [
       {
         title: "Order-based inventory reservation",
@@ -178,37 +231,37 @@ export const projects: Project[] = [
     lessons: [],
     screenshots: [
       {
-        src: "/images/bakeflow/dashboard.png",
-        alt: "BakeFlow dashboard showing bakery revenue, upcoming orders, and today's operations",
-        caption: "Dashboard — an overview of revenue, orders, and work needing attention.",
-        width: 2940,
-        height: 1670,
-      },
-      {
         src: "/images/bakeflow/orders.png",
         alt: "BakeFlow order form with customer, pickup, status, payment, and order summary fields",
-        caption: "Orders — create an order with customer, pickup, and payment details.",
+        caption: "Orders: create an order with customer, pickup, and payment details.",
         width: 2940,
         height: 1670,
       },
       {
         src: "/images/bakeflow/production.png",
         alt: "BakeFlow production page showing a pickup date range and products to make",
-        caption: "Production — plan what needs to be made for upcoming pickups.",
+        caption: "Production: plan what needs to be made for upcoming pickups.",
         width: 2940,
         height: 1670,
       },
       {
         src: "/images/bakeflow/shopping-list.png",
         alt: "BakeFlow shopping list showing ingredients to buy and estimated costs",
-        caption: "Shopping list — see ingredient quantities and estimated purchasing costs.",
+        caption: "Shopping list: see ingredient quantities and estimated purchasing costs.",
         width: 2940,
         height: 1670,
       },
       {
         src: "/images/bakeflow/ingredients.png",
         alt: "BakeFlow ingredients page listing unit costs, kitchen stock, buying needs, and stock status",
-        caption: "Ingredients — track unit costs, stock levels, and buying needs.",
+        caption: "Ingredients: track unit costs, stock levels, and buying needs.",
+        width: 2940,
+        height: 1670,
+      },
+      {
+        src: "/images/bakeflow/dashboard.png",
+        alt: "BakeFlow dashboard showing bakery revenue, upcoming orders, and today's operations",
+        caption: "Dashboard: an overview of revenue, orders, and work needing attention.",
         width: 2940,
         height: 1670,
       },
@@ -217,7 +270,7 @@ export const projects: Project[] = [
   {
     slug: "complaint-management",
     name: "Intelligent Complaint Management",
-    category: "Machine learning · Backend",
+    category: "Complaint routing",
     status: "Built",
     summary:
       "Turning incoming complaints into routed, trackable tickets with machine learning.",
@@ -240,7 +293,6 @@ export const projects: Project[] = [
     ],
     github: null,
     demo: null,
-    visual: "routing",
     decisions: [
       {
         title: "TF-IDF and a linear model",
@@ -263,10 +315,113 @@ export const projects: Project[] = [
     lessons: [],
     screenshots: [],
   },
+  // Source: qr-print/README.md. Status and limits below mirror that README.
+  {
+    slug: "qr-print",
+    name: "QR Print",
+    category: "Self-service printing",
+    status: "In development",
+    summary:
+      "A self-service booth for Xerox shops: scan a code, upload a PDF, pay by UPI, collect the pages.",
+    problem:
+      "In a Xerox shop, customers queue to hand over files and the shopkeeper handles every job by hand.",
+    solution:
+      "Building a booth where customers upload, choose print settings and pay from their own phone, while the shopkeeper watches the queue and steps in for exceptions. Payments run in test mode and printing uses a simulated printer for now.",
+    features: [
+      "PDF upload from a phone after scanning the booth's code",
+      "Print preferences and UPI checkout in test mode",
+      "Live queue for the shopkeeper",
+      "Print agent that recovers after a crash without printing a job twice",
+      "Documents deleted after printing, expiry or failure",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL"],
+    architecture: [
+      "Customer's phone",
+      "Next.js app and FastAPI service",
+      "Verified payment puts the job in the queue",
+      "Print agent at the shop",
+    ],
+    github: null,
+    demo: null,
+    decisions: [
+      {
+        title: "Uncertain prints go to a person",
+        detail:
+          "If the system can't tell whether a job reached the printer, it asks the shopkeeper instead of printing again.",
+      },
+      {
+        title: "Customer files don't linger",
+        detail:
+          "Uploaded PDFs are removed once a job is submitted, expires or fails.",
+      },
+    ],
+    challenges: [],
+    lessons: [],
+    screenshots: [
+      {
+        src: "/images/qrprint/upload.png",
+        alt: "QR Print upload screen on a phone, with steps for upload, customise and pay, and collect",
+        caption: "Upload: the first of three steps on the customer's phone.",
+        width: 1170,
+        height: 2532,
+      },
+    ],
+  },
+  // Source: frigga-opstrack/README.md and its public repository.
+  {
+    slug: "opstrack",
+    name: "OpsTrack",
+    category: "Incident management",
+    status: "Built",
+    summary:
+      "An incident dashboard that follows a service problem from first report to resolution, with its full history.",
+    problem:
+      "When a service breaks, teams need one place to see what is open, who has it and how long fixes take.",
+    solution:
+      "Built a MERN application for registering services, triaging incidents and measuring time to resolve. It was developed with AI coding agents, and the repository documents which agent did what and how each part was checked.",
+    features: [
+      "Incidents with severity, assignee and status history",
+      "Filters by service, status and severity, plus title search",
+      "Mean time to resolve for the current results",
+      "Services can be removed without losing past incidents",
+    ],
+    stack: ["MongoDB", "Express.js", "React", "Node.js", "Vite"],
+    architecture: [
+      "React dashboard served by Vite",
+      "Express JSON API",
+      "Mongoose models",
+      "MongoDB with embedded status history",
+    ],
+    github: "https://github.com/UDBHAV612/opstrack",
+    demo: null,
+    decisions: [
+      {
+        title: "Creation and deletion can't collide",
+        detail:
+          "If a service is deleted while an incident is being created, a reservation on the service decides the order, so no incident is lost.",
+      },
+      {
+        title: "Recovery before serving",
+        detail:
+          "Unfinished reservations are recovered on startup, before the API accepts requests.",
+      },
+    ],
+    challenges: [],
+    lessons: [],
+    screenshots: [
+      {
+        src: "/images/opstrack/incidents.jpg",
+        alt: "OpsTrack dashboard with incident filters, a resolved critical incident and its status history",
+        caption: "Incidents: filters, time to resolve and the history of one incident. Test data.",
+        width: 1280,
+        height: 1123,
+      },
+    ],
+  },
   {
     slug: "personal-finance",
     name: "Personal Finance Manager",
-    category: "Full-stack · Product development",
+    category: "Personal budgeting",
     status: "Built",
     summary:
       "A clearer view of everyday finances through income, expense, and budget tracking.",
@@ -289,7 +444,6 @@ export const projects: Project[] = [
     ],
     github: null,
     demo: null,
-    visual: "finance",
     decisions: [
       {
         title: "Responsive application interface",
@@ -311,11 +465,4 @@ export const projects: Project[] = [
     lessons: [],
     screenshots: [],
   },
-];
-export const navigation = [
-  "About",
-  "Experience",
-  "Projects",
-  "Skills",
-  "Contact",
 ];

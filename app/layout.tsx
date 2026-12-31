@@ -1,37 +1,37 @@
-import type { Metadata } from "next";
-import { Navigation } from "@/components/interactions";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import Link from "next/link";
+import { Motion } from "@/components/motion";
 import { portfolio } from "@/lib/portfolio";
 import "./globals.css";
-const title = "Udbhav Chabbra | AI & Full-Stack Engineering";
-const description =
-  "Computer Science and Data Science student building practical full-stack and AI-powered software. Explore projects, HCLTech internship experience, and technical skills.";
+
+const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font" });
+
+const title = `${portfolio.name}: ${portfolio.headline}`;
 export const metadata: Metadata = {
-  title: { default: title, template: "%s | Udbhav Chabbra" },
-  description,
-  ...(portfolio.siteUrl ? { metadataBase: new URL(portfolio.siteUrl) } : {}),
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    locale: "en_IN",
-    ...(portfolio.siteUrl ? { url: portfolio.siteUrl } : {}),
-  },
-  twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
+  metadataBase: portfolio.siteUrl ? new URL(portfolio.siteUrl) : undefined,
+  title: { default: title, template: `%s | ${portfolio.name}` },
+  description: portfolio.intro,
+  openGraph: { title, description: portfolio.intro, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#eef2f6" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={font.variable} suppressHydrationWarning>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Navigation />
+        <a className="skip" href="#main">Skip to content</a>
+        <header className="top">
+          <Link href="/">Udbhav Chabbra</Link>
+          <nav aria-label="Main">
+            <Link href="/#work">Work</Link>
+            <Link href="/#experience">Experience</Link>
+            <Link href="/#contact">Contact</Link>
+          </nav>
+        </header>
         {children}
+        <Motion />
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ The portfolio of Udbhav Chabbra, applied AI and full-stack developer. Real produ
 
 - **A live 3D world.** 1,344 tiles carry pieces of real product screens. They stream around the headline, build each product as you scroll, react to the cursor, and sort themselves into departments for the classifier. The engine is `lib/world/engine.ts` (three.js, WebGL 2). What each section does is set in `lib/world/scenes.ts`.
 - **Smooth scrolling and text motion** with Lenis and GSAP, in `components/motion.tsx`. Elements opt in with `data-split`, `data-rise` and `data-tilt`.
-- **Real product screens** from AdStudio, BakeFlow, OpsTrack and QR Print. AdStudio and OpsTrack show sample or test data.
+- **Real product screens** from AdStudio, BakeFlow, OpsTrack and QR Print. All of them show demo data, never real customer data.
 - **A live classifier.** `lib/classifier.ts` trains a TF-IDF linear model in the browser on 36 example complaints. It is a small version of the project's technique, not the original model.
 - **Fallback:** with reduced motion on, or without WebGL, the page shows still images from `public/renders/`.
 

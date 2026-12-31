@@ -13,7 +13,7 @@ export const portfolio = {
     linkedin: "https://www.linkedin.com/in/udbhav-chabbra-b3bb812b8",
     github: "https://github.com/UDBHAV612" as string | null,
   }, // GitHub profile supplied by Udbhav; LinkedIn and email verified in resume.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || null, // TODO: set your deployed origin.
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://udbhav-folio.vercel.app",
   experience: [
     {
       organization: "HCLTech",
